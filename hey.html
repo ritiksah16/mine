@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(
+        circle at 50% 10%,
+        #48205f,
+        #160d2a 48%,
+        #080611
+    );
+    color: #fff;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button {
+    border: 1px solid #ffe4a0;
+    border-radius: 30px;
+    padding: 14px 23px;
+    background: linear-gradient(135deg,#ffdb83,#bd7c28);
+    color: #241329;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px;
+    transition: .25s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 30px #ffc45b66;
+}
+
+.pink {
+    background: linear-gradient(135deg,#f6a7d2,#a74f9b);
+    color: #250d2b;
+}
+
+main {
+    position: relative;
+    z-index: 2;
+    width: min(900px,92%);
+    margin: auto;
+    padding: 30px 0;
+}
+
+.page {
+    display: none;
+    min-height: 88vh;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    animation: in .8s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+h1 {
+    font-size: clamp(3rem,10vw,6rem);
+    color: #ffdb83;
+    text-shadow: 0 0 30px #ffc65c88;
+    margin: 15px;
+}
+
+h2 {
+    font-size: clamp(2rem,6vw,3.5rem);
+    color: #ffdb83;
+}
+
+.eyebrow {
+    font: 12px Arial;
+    letter-spacing: 4px;
+    color: #ffdb83;
+    text-transform: uppercase;
+}
+
+.glass {
+    width: min(700px,100%);
+    padding: 30px;
+    border: 1px solid #ffffff28;
+    border-radius: 25px;
+    background: #ffffff0e;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px #0005;
+}
+
+p {
+    line-height: 1.8;
+    color: #f0e4f5;
+    font-size: 1.08rem;
+}
+
+#clock {
+    font: bold clamp(2.5rem,8vw,4.5rem) Arial;
+    color: #fff;
+    letter-spacing: 4px;
+}
+
+.small {
+    font: 12px Arial;
+    color: #cdbbdc;
+}
+
+/* Animated envelope */
+
+.letter {
+    width: 300px;
+    height: 200px;
+    position: relative;
+    margin: 30px auto;
+    cursor: pointer;
+}
+
+.env {
+    position: absolute;
+    inset: 25px 0 0;
+    background: linear-gradient(145deg,#f6c978,#b96d35);
+    border-radius: 8px;
+}
+
+.env:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(35deg,transparent 49%,#e9ad58 50%),
+        linear-gradient(-35deg,transparent 49%,#f8d58e 50%);
+}
+
+.flap {
+    position: absolute;
+    top: 25px;
+    width: 100%;
+    height: 115px;
+    background: #ffdc91;
+    clip-path: polygon(0 0,100% 0,50% 75%);
+    transform-origin: top;
+    transition: .8s;
+}
+
+.note {
+    position: absolute;
+    z-index: 1;
+    top: 45px;
+    left: 8%;
+    width: 84%;
+    height: 140px;
+    padding: 18px;
+    background: #fff5d9;
+    color: #633a3c;
+    transition: .8s;
+}
+
+.seal {
+    position: absolute;
+    z-index: 3;
+    top: 100px;
+    left: calc(50% - 20px);
+    border-radius: 50%;
+    background: #a72f54;
+    padding: 12px;
+}
+
+.letter.open .flap {
+    transform: rotateX(180deg);
+}
+
+.letter.open .note {
+    transform: translateY(-90px);
+}
+
+/* Letter message animation */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: 1s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: none;
+}
+
+/* Heart animation */
+
+.heart {
+    font-size: 55px;
+    animation: beat 1.3s infinite;
+}
+
+@keyframes beat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* 3D-style 2027 */
+
+#year {
+    font: bold clamp(6rem,22vw,12rem) Arial;
+    color: #ffd978;
+    text-shadow:
+        0 9px #8d5318,
+        0 20px 30px #000;
+    animation: rotate 7s ease-in-out infinite;
+}
+
+@keyframes rotate {
+    50% {
+        transform: rotateY(18deg) rotateX(-5deg);
+    }
+}
+
+/* Dancing animation */
+
+.dance {
+    font-size: clamp(3rem,10vw,6rem);
+    animation: dance .7s infinite alternate;
+}
+
+@keyframes dance {
+    to {
+        transform: rotate(12deg) translateY(-15px);
+    }
+}
+
+/* Chocolate animation */
+
+.choc {
+    font-size: 70px;
+    animation: float 3s infinite;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Forms */
+
+form {
+    display: grid;
+    gap: 12px;
+    text-align: left;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #ffffff44;
+    background: #170e2a;
+    color: #fff;
+    font: inherit;
+}
+
+textarea {
+    min-height: 85px;
+}
+
+label {
+    font: 13px Arial;
+    color: #f5d8f0;
+}
+
+.q {
+    padding: 12px;
+    background: #ffffff0a;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+/* Background canvases */
+
+#stars, #fire {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#fire {
+    z-index: 5;
+}
+
+/* Loading screen */
+
+#loading {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    background: #090513;
+    display: grid;
+    place-items: center;
+    transition: .7s;
+}
+
+.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.spinner {
+    width: 55px;
+    height: 55px;
+    border: 3px solid #ffffff22;
+    border-top-color: #ffdb83;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: auto;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.bar {
+    height: 4px;
+    width: 210px;
+    background: #ffffff22;
+    margin: 18px auto;
+    overflow: hidden;
+}
+
+.bar:after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #ffdb83;
+    transform: translateX(-100%);
+    animation: load 2.3s forwards;
+}
+
+@keyframes load {
+    to {
+        transform: none;
+    }
+}
+
+/* Notification */
+
+#toast {
+    position: fixed;
+    z-index: 9;
+    bottom: 20px;
+    left: 50%;
+    transform: translate(-50%,20px);
+    opacity: 0;
+    background: #fff0c9;
+    color: #3b2030;
+    padding: 12px 20px;
+    border-radius: 20px;
+    transition: .3s;
+    font: 14px Arial;
+}
+
+#toast.show {
+    opacity: 1;
+    transform: translate(-50%,0);
+}
+
+footer {
+    text-align: center;
+    color: #a995b7;
+    font: 11px Arial;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Loading Screen -->
+
+<div id="loading">
+    <div style="text-align:center">
+        <div class="spinner"></div>
+        <p>Preparing your little surprise…</p>
+        <div class="bar"></div>
+    </div>
+</div>
+
+<canvas id="stars"></canvas>
+<canvas id="fire"></canvas>
+
+<main>
+
+<!-- PAGE 1: COUNTDOWN -->
+
+<section class="page active" id="home">
+
+    <div class="eyebrow">
+        A little surprise is waiting
+    </div>
+
+    <h1>Welcome to 2027 ✨</h1>
+
+    <div class="glass">
+
+        <p>
+            Take a moment.
+            A brand-new year is almost here.
+        </p>
+
+        <div id="clock">00:00:10</div>
+
+        <div class="small">
+            YOUR LITTLE COUNTDOWN
+        </div>
+
+        <button onclick="countdown()">
+            Start countdown
+        </button>
+
+        <p id="countText" class="small">
+            Press start and watch the final seconds.
+        </p>
+
+    </div>
+
+    <button class="pink" onclick="go('letterPage')">
+        Continue to your surprise →
+    </button>
+
+</section>
+
+
+<!-- PAGE 2: LETTER -->
+
+<section class="page" id="letterPage">
+
+    <div class="eyebrow">
+        A message sealed with care
+    </div>
+
+    <h2>A Letter For You 💌</h2>
+
+    <p>Tap the envelope to open your letter.</p>
+
+    <div class="letter" id="letter" onclick="openLetter()">
+
+        <div class="env"></div>
+
+        <div class="note">
+            A new year is a new page…<br>
+            Open me to read your wish ✨
+        </div>
+
+        <div class="flap"></div>
+
+        <div class="seal">♥</div>
+
+    </div>
+
+    <button onclick="openLetter()">
+        Open the letter
+    </button>
+
+    <div class="reveal" id="letterMessage">
+
+        <div class="glass">
+
+            <div class="heart">💖</div>
+
+            <h2>Happy New Year 2027!</h2>
+
+            <p>
+                May this new year bring you peaceful mornings,
+                genuine smiles, beautiful memories, and countless
+                reasons to be grateful. Thank you for being part
+                of the moments that made this year meaningful.
+                May every new beginning lead you closer to
+                happiness, confidence, and the dreams you hold
+                in your heart.
+            </p>
+
+            <p>
+                May kindness find you, good people stand beside
+                you, and hope stay with you through every chapter.
+                You deserve a year filled with little joys and
+                big reasons to smile. ✨
+            </p>
+
+        </div>
+
+        <button onclick="go('wishPage')">
+            Click for another wish →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 3: ANOTHER WISH -->
+
+<section class="page" id="wishPage">
+
+    <div class="eyebrow">
+        One more wish, just for you
+    </div>
+
+    <h2>Dream It. Believe It.</h2>
+
+    <div class="glass">
+
+        <div class="choc">🍫</div>
+
+        <p>
+            May the things you quietly wish for become beautiful
+            stories you get to tell. May you find courage for
+            difficult days, patience for slow progress, and
+            happiness in unexpected places.
+        </p>
+
+        <p>
+            <b>
+                May 2027 be gentle with you and full of
+                unforgettable moments.
+            </b>
+        </p>
+
+    </div>
+
+    <button onclick="go('questionsPage')">
+        Continue to five little questions →
+    </button>
+
+</section>
+
+
+<!-- PAGE 4: FIVE QUESTIONS -->
+
+<section class="page" id="questionsPage">
+
+    <div class="eyebrow">
+        A tiny year-in-review
+    </div>
+
+    <h2>Five Little Questions</h2>
+
+    <p>
+        Share a few memories and hopes.
+        Answer whichever questions you feel comfortable with.
+    </p>
+
+    <div class="glass">
+
+        <form id="questionsForm">
+
+            <div class="q">
+                <label>
+                    1. What was one of your happiest memories of 2026?
+                </label>
+                <textarea placeholder="Write your memory…"></textarea>
+            </div>
+
+            <div class="q">
+                <label>
+                    2. What is one thing you learned about yourself?
+                </label>
+                <textarea placeholder="I learned that…"></textarea>
+            </div>
+
+            <div class="q">
+                <label>
+                    3. What is something you are grateful for?
+                </label>
+                <textarea placeholder="I am grateful for…"></textarea>
+            </div>
+
+            <div class="q">
+                <label>
+                    4. What new experience do you want in 2027?
+                </label>
+                <textarea placeholder="I would love to…"></textarea>
+            </div>
+
+            <div class="q">
+                <label>
+                    5. What is one wish you hope comes true this year?
+                </label>
+                <textarea placeholder="My wish for 2027…"></textarea>
+            </div>
+
+            <button type="submit">
+                Finish my answers
+            </button>
+
+        </form>
+
+        <p class="small">
+            Answers stay on this page; they are not sent anywhere.
+        </p>
+
+    </div>
+
+    <button onclick="go('replyPage')">
+        Open the final wish box →
+    </button>
+
+</section>
+
+
+<!-- PAGE 5: FINAL WISH BOX -->
+
+<section class="page" id="replyPage">
+
+    <div class="eyebrow">
+        Before you go
+    </div>
+
+    <h2>Send Your New Year Wish</h2>
+
+    <div class="glass">
+
+        <div class="heart">💌</div>
+
+        <p>
+            Write one wish or message, then choose where
+            you want to send it.
+        </p>
+
+        <form id="wishForm">
+
+            <label>Your name (optional)</label>
+
+            <input
+                id="visitorName"
+                placeholder="Your name"
+            >
+
+            <label>Your wish / message</label>
+
+            <textarea
+                id="visitorWish"
+                required
+                placeholder="My wish for you in 2027 is…"
+            ></textarea>
+
+        </form>
+
+        <button onclick="sendWhatsApp()">
+            Send on WhatsApp
+        </button>
+
+        <button class="pink" onclick="sendInstagram()">
+            Send on Instagram DM
+        </button>
+
+        <p class="small">
+            WhatsApp opens a pre-filled message to your number.
+            Instagram opens your profile; paste the wish into the DM.
+        </p>
+
+    </div>
+
+    <button onclick="go('finalPage')">
+        Finish the celebration ✨
+    </button>
+
+</section>
+
+
+<!-- PAGE 6: FINAL CELEBRATION -->
+
+<section class="page" id="finalPage">
+
+    <div class="eyebrow">
+        A brand-new chapter begins
+    </div>
+
+    <h2>Happy New Year!</h2>
+
+    <div id="year">2027</div>
+
+    <div class="dance">
+        🕺✨💃
+    </div>
+
+    <div class="choc">
+        🍫🍬🍫
+    </div>
+
+    <div class="glass">
+
+        <p>
+            May your days sparkle, your heart feel light,
+            and your dreams keep growing. Thank you for
+            visiting this little celebration.
+        </p>
+
+        <h2>Have an amazing 2027! 🎆</h2>
+
+    </div>
+
+    <button onclick="fireworks()">
+        More fireworks!
+    </button>
+
+    <button class="pink" onclick="go('home')">
+        Watch again
+    </button>
+
+</section>
+
+</main>
+
+<footer>
+    Made with warm wishes for a wonderful 2027 ✨
+</footer>
+
+<div id="toast"></div>
+
+
+<script>
+
+// CONTACT SETTINGS
+
+const WHATSAPP_NUMBER = "9779707163462";
+const INSTAGRAM_USERNAME = "ritik_sah16";
+
+let started = false;
+
+
+// PAGE NAVIGATION
+
+function go(id) {
+
+    document.querySelectorAll('.page').forEach(x => {
+        x.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+    if (id === 'finalPage') {
+        fireworks();
+    }
+}
+
+
+// COUNTDOWN
+
+function countdown() {
+
+    if (started) return;
+
+    started = true;
+
+    let n = 10;
+
+    const el = document.getElementById('clock');
+
+    const timer = setInterval(() => {
+
+        n--;
+
+        el.textContent =
+            '00:00:' + String(Math.max(0,n)).padStart(2,'0');
+
+        if (n <= 0) {
+
+            clearInterval(timer);
+
+            document.getElementById('countText').textContent =
+                'A new beginning starts now! ✨';
+
+            fireworks();
+
+            toast('Happy New Year 2027! 🎆');
+        }
+
+    },1000);
+}
+
+
+// OPEN LETTER
+
+function openLetter() {
+
+    document.getElementById('letter')
+        .classList.add('open');
+
+    setTimeout(() => {
+
+        document.getElementById('letterMessage')
+            .classList.add('show');
+
+    },650);
+
+    fireworks();
+}
+
+
+// NOTIFICATION
+
+function toast(s) {
+
+    let t = document.getElementById('toast');
+
+    t.textContent = s;
+
+    t.classList.add('show');
+
+    setTimeout(() => {
+        t.classList.remove('show');
+    },2500);
+}
+
+
+// QUESTIONS FORM
+
+document.getElementById('questionsForm').onsubmit = e => {
+
+    e.preventDefault();
+
+    toast('Thank you for sharing your answers!');
+
+};
+
+
+// CREATE MESSAGE
+
+function message() {
+
+    let w = document.getElementById('visitorWish')
+        .value.trim();
+
+    let n = document.getElementById('visitorName')
+        .value.trim();
+
+    if (!w) {
+
+        toast('Please write your wish first.');
+
+        return null;
+    }
+
+    return `Happy New Year 2027! 🎉%0AFrom: ${
+        encodeURIComponent(n || 'A visitor')
+    }%0A%0AMy wish for you:%0A${
+        encodeURIComponent(w)
+    }`;
+}
+
+
+// WHATSAPP BUTTON
+
+function sendWhatsApp() {
+
+    let m = message();
+
+    if (!m) return;
+
+    if (
+        WHATSAPP_NUMBER.includes('ADD_') ||
+        !/^\d+$/.test(WHATSAPP_NUMBER)
+    ) {
+
+        toast('Add your WhatsApp number in the code first.');
+
+        return;
+    }
+
+    window.open(
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${m}`,
+        '_blank',
+        'noopener'
+    );
+}
+
+
+// INSTAGRAM BUTTON
+
+function sendInstagram() {
+
+    let m = message();
+
+    if (!m) return;
+
+    if (INSTAGRAM_USERNAME === 'your_instagram_username') {
+
+        toast('Add your Instagram username in the code first.');
+
+        return;
+    }
+
+    window.open(
+        `https://www.instagram.com/${INSTAGRAM_USERNAME}/`,
+        '_blank',
+        'noopener'
+    );
+
+    toast('Paste your wish into the Instagram DM.');
+}
+
+
+// BACKGROUND STARS AND FIREWORKS
+
+const s = document.getElementById('stars');
+const a = s.getContext('2d');
+
+const f = document.getElementById('fire');
+const b = f.getContext('2d');
+
+let dots = [];
+let bits = [];
+
+
+// CANVAS SIZE
+
+function resize() {
+
+    s.width = f.width = innerWidth;
+    s.height = f.height = innerHeight;
+
+    dots = Array.from(
+        {length:130},
+        () => ({
+            x: Math.random() * s.width,
+            y: Math.random() * s.height,
+            r: Math.random() * 1.5 + .3,
+            o: Math.random()
+        })
+    );
+}
+
+
+// DRAW STARS
+
+function stars() {
+
+    a.clearRect(0,0,s.width,s.height);
+
+    dots.forEach(d => {
+
+        d.o += .015;
+
+        if (d.o > 1) d.o = 0;
+
+        a.globalAlpha = d.o;
+
+        a.fillStyle = '#fff1bd';
+
+        a.beginPath();
+
+        a.arc(d.x,d.y,d.r,0,7);
+
+        a.fill();
+
+    });
+
+    a.globalAlpha = 1;
+
+    requestAnimationFrame(stars);
+}
+
+
+// FIREWORK PARTICLES
+
+function burst(x,y) {
+
+    let h = Math.random() * 360;
+
+    for (let i = 0; i < 65; i++) {
+
+        let t = i * Math.PI * 2 / 65;
+
+        let v = Math.random() * 4 + 1;
+
+        bits.push({
+
+            x,
+            y,
+
+            vx: Math.cos(t) * v,
+
+            vy: Math.sin(t) * v,
+
+            life: 60,
+
+            h
+
+        });
+
+    }
+
+}
+
+
+// LAUNCH FIREWORKS
+
+function fireworks() {
+
+    for (let i = 0; i < 5; i++) {
+
+        setTimeout(() => {
+
+            burst(
+                innerWidth * (.15 + Math.random() * .7),
+                innerHeight * (.15 + Math.random() * .5)
+            );
+
+        },i * 220);
+
+    }
+
+}
+
+
+// ANIMATE FIREWORKS
+
+function animate() {
+
+    b.clearRect(0,0,f.width,f.height);
+
+    bits = bits.filter(p => p.life > 0);
+
+    bits.forEach(p => {
+
+        p.x += p.vx;
+
+        p.y += p.vy;
+
+        p.vy += .035;
+
+        p.life--;
+
+        b.globalAlpha = p.life / 60;
+
+        b.fillStyle = `hsl(${p.h},100%,70%)`;
+
+        b.beginPath();
+
+        b.arc(p.x,p.y,2,0,7);
+
+        b.fill();
+
+    });
+
+    b.globalAlpha = 1;
+
+    requestAnimationFrame(animate);
+
+}
+
+
+// START WEBSITE ANIMATIONS
+
+addEventListener('resize',resize);
+
+resize();
+
+stars();
+
+animate();
+
+
+// LOADING SCREEN
+
+setTimeout(() => {
+
+    document.getElementById('loading')
+        .classList.add('hide');
+
+},2400);
+
+</script>
+
+</body>
+</html>
